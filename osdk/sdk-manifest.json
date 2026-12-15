@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-mizuho-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiMizuho",
+  "ontologySha256": "751bf3643a40f054bbf6cb367f3148c17da0b8236fbdcadcc33867902aee6a2e",
+  "ontologyMetadataSha256": "57e492459a311a0c19c5767071d48b51fcdaf65baf49b081f6f98e1f22b6fcc1",
+  "sdkTreeSha256": "fc967a3fe66ee13244d7abe87d81e6a882a2d7a0f11bdba0aca9485be396d5a5",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "9ebdbc1f19e1f6e4165d09dc96e42fe22711795ec248af705af2e0f3bc1fd0c9"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "25969cd5ab98b803775e59f9247820c7a3499aa91a202ab450ebf86a5277e062"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "02dde5b0bd39fee5c148ce4488594544ee42fd545e21b2b4911568bb4fdb17ab"
+    },
+    {
+      "path": "sdk/ontology/actions/applyChlorinationTreatment.ts",
+      "sha256": "4a059d465e76698ea521573758d9abbb6947b025a6fc8af12fcd161e60e8b9b6"
+    },
+    {
+      "path": "sdk/ontology/actions/conductGovernanceReview.ts",
+      "sha256": "97a9f477564fe61b3f476dfea98527b10cd4dea8f4ac0289896aeac56eb9ac49"
+    },
+    {
+      "path": "sdk/ontology/actions/fileQualityAttestation.ts",
+      "sha256": "5d07931b997f783203f2ba35aa4a525c9cd865af78ef50ff3c0ccff391790dd7"
+    },
+    {
+      "path": "sdk/ontology/actions/registerWaterSource.ts",
+      "sha256": "dc60473ad59d5b279f906bcd0440a225dd1040f84ab408f950f72b5eb89058ee"
+    },
+    {
+      "path": "sdk/ontology/actions/reportContaminationIncident.ts",
+      "sha256": "77715195955a9bfa5432cb120fa87131b892a26472d91480de33d8d210553d24"
+    },
+    {
+      "path": "sdk/ontology/actions/resolveContaminationIncident.ts",
+      "sha256": "bd0a48f4e4fb9f0ab4ee388a0668daaead2639f8afc5fbde960e45ad6ae69fa0"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "771718fc0c62ec12b8e2183e7153592addb17f9b42519cad3aa91e5dd2ce14b8"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "67b90fa20166e27ba71ad899a61d1ed89066b7cd83be85627371e53732a558a9"
+    },
+    {
+      "path": "sdk/ontology/objects/ChlorinationProcess.ts",
+      "sha256": "4750b6f7068fb70ce1c5ad0b1945b62129f9ff2ae8facaa42fc7ec08b89ccfb2"
+    },
+    {
+      "path": "sdk/ontology/objects/MizuhoReview.ts",
+      "sha256": "72cdccbd8be78018adf7bc0d6fd26d3a69742f43f5d93867253042202ca3390f"
+    },
+    {
+      "path": "sdk/ontology/objects/WastewaterDischargeAttestation.ts",
+      "sha256": "3c0de3f65e23c092cb29bda9574bdfab2a535df9db40329f317384501ef2556f"
+    },
+    {
+      "path": "sdk/ontology/objects/WaterContaminationIncident.ts",
+      "sha256": "5777a75206fdd6f28704311bbd4be1ef7a469c8a2c4e27f0d0d0bb338192846d"
+    },
+    {
+      "path": "sdk/ontology/objects/WaterQualityAttestation.ts",
+      "sha256": "cf9669c0a7e0b95581f6fdec7be1c87b20488d5824e447c717e9449bea763864"
+    },
+    {
+      "path": "sdk/ontology/objects/WaterSupplySource.ts",
+      "sha256": "d3b1e46bdcb157b212c9382305bed569c316f35d595f45860b4e7a88651c362c"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
