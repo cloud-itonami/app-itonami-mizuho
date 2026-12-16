@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-mizuho under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,23 +128,24 @@ export const objWaterSupplySource = defineObject({
   apiName: "WaterSupplySource",
   displayName: "Water Supply Source",
   pluralDisplayName: "Water Supply Sources",
-  description: "A registered water source (well, spring, river intake, or municipal connection) that feeds the community distribution network.",
-  primaryKeyPropertyApiName: "sourceId",
-  titlePropertyApiName: "sourceId",
+  description: "A registered water source (well, spring, river intake, or municipal connection) serving the Mizuho community water network.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
+    entityId: str(),
     sourceId: str(),
-    sourceName: str(),
     sourceType: str(),
-    dailyCapacityLiters: int(),
-    registeredAt: ts(),
-    isActive: bool(),
-    incidentId: str(),
-    reviewId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    capacityLitersPerDay: dbl(),
+    isOperational: bool(),
+    registrationTimestamp: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -111,22 +156,24 @@ export const objWaterQualityAttestation = defineObject({
   displayName: "Water Quality Attestation",
   pluralDisplayName: "Water Quality Attestations",
   description: "A formal attestation record documenting water quality parameters for a given source or distribution point.",
-  primaryKeyPropertyApiName: "attestationId",
-  titlePropertyApiName: "attestationId",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
+    entityId: str(),
     attestationId: str(),
     phLevel: dbl(),
     turbidityNtu: dbl(),
     residualChlorineMgL: dbl(),
-    coliformCount: int(),
-    attestedAt: ts(),
-    passesThreshold: bool(),
-    sourceId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isCompliant: bool(),
+    attestationTimestamp: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -136,21 +183,52 @@ export const objWaterContaminationIncident = defineObject({
   apiName: "WaterContaminationIncident",
   displayName: "Water Contamination Incident",
   pluralDisplayName: "Water Contamination Incidents",
-  description: "A recorded incident of water quality breach or contamination event requiring remediation.",
-  primaryKeyPropertyApiName: "incidentId",
-  titlePropertyApiName: "incidentId",
+  description: "A tracked incident record for detected or reported water contamination events requiring remediation.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
+    entityId: str(),
     incidentId: str(),
-    incidentType: str(),
-    severityLevel: int(),
-    affectedPopulationEstimate: int(),
-    reportedAt: ts(),
+    severityLevel: str(),
+    affectedPopulationCount: int(),
     isResolved: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    reportedTimestamp: ts(),
+    resolvedTimestamp: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objChlorinationProcess = defineObject({
+  apiName: "ChlorinationProcess",
+  displayName: "Chlorination Treatment Process",
+  pluralDisplayName: "Chlorination Treatment Processes",
+  description: "A record of chlorination treatment applied to a water supply source or distribution segment.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    processId: str(),
+    dosageMgL: dbl(),
+    contactTimeMinutes: int(),
+    isTreatmentComplete: bool(),
+    initiationTimestamp: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -160,47 +238,25 @@ export const objWastewaterDischargeAttestation = defineObject({
   apiName: "WastewaterDischargeAttestation",
   displayName: "Wastewater Discharge Attestation",
   pluralDisplayName: "Wastewater Discharge Attestations",
-  description: "A formal record of permitted wastewater discharge volumes and quality parameters.",
-  primaryKeyPropertyApiName: "dischargeId",
-  titlePropertyApiName: "dischargeId",
+  description: "A formal attestation documenting compliance of wastewater discharge parameters.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    dischargeId: str(),
-    dischargeVolumeLiters: int(),
+    entityId: str(),
+    dischargeAttestationId: str(),
     bodMgL: dbl(),
     codMgL: dbl(),
-    dischargedAt: ts(),
-    withinPermit: bool(),
-    sourceId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objChlorinationProcess = defineObject({
-  apiName: "ChlorinationProcess",
-  displayName: "Chlorination Process",
-  pluralDisplayName: "Chlorination Processes",
-  description: "A record of chlorination treatment applied to water at a given point in the distribution system.",
-  primaryKeyPropertyApiName: "processId",
-  titlePropertyApiName: "processId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    processId: str(),
-    targetSourceId: str(),
-    chlorineDoseMgL: dbl(),
-    contactTimeMinutes: int(),
-    appliedAt: ts(),
-    isEffective: bool(),
-    sourceId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    totalSuspendedSolidsMgL: dbl(),
+    isDischargePermitted: bool(),
+    filingTimestamp: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -210,21 +266,24 @@ export const objMizuhoReview = defineObject({
   apiName: "MizuhoReview",
   displayName: "Mizuho Governance Review",
   pluralDisplayName: "Mizuho Governance Reviews",
-  description: "A periodic governance review record for the mizuho actor's operations and compliance posture.",
-  primaryKeyPropertyApiName: "reviewId",
-  titlePropertyApiName: "reviewId",
+  description: "A governance review record for validating ontology artifacts and operational decisions within the Mizuho substrate.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
+    entityId: str(),
     reviewId: str(),
-    reviewPeriod: str(),
-    findingsCount: int(),
-    complianceScore: dbl(),
-    conductedAt: ts(),
-    isApproved: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    reviewerRole: str(),
+    decisionOutcome: str(),
+    isFinalized: bool(),
+    reviewTimestamp: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -250,11 +309,11 @@ export const linkSourceHasAttestation = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "sourceId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkSourceTreatedByChlorination = defineLink({
-  apiName: "sourceTreatedByChlorination",
+export const linkSourceHasChlorination = defineLink({
+  apiName: "sourceHasChlorination",
   one: {
     object: objWaterSupplySource,
     metadata: {
@@ -273,7 +332,7 @@ export const linkSourceTreatedByChlorination = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "sourceId",
+  manyForeignKeyProperty: "entityId",
 });
 
 export const linkIncidentAffectsSource = defineLink({
@@ -296,7 +355,7 @@ export const linkIncidentAffectsSource = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "incidentId",
+  manyForeignKeyProperty: "entityId",
 });
 
 export const linkSourceDischargesWastewater = defineLink({
@@ -304,9 +363,9 @@ export const linkSourceDischargesWastewater = defineLink({
   one: {
     object: objWaterSupplySource,
     metadata: {
-      apiName: "dischargeRecords",
-      displayName: "dischargeRecords",
-      pluralDisplayName: "dischargeRecords",
+      apiName: "dischargeAttestations",
+      displayName: "dischargeAttestations",
+      pluralDisplayName: "dischargeAttestations",
       visibility: "NORMAL",
     },
   },
@@ -319,22 +378,22 @@ export const linkSourceDischargesWastewater = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "sourceId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkReviewCoversSource = defineLink({
-  apiName: "reviewCoversSource",
+export const linkReviewCoversArtifact = defineLink({
+  apiName: "reviewCoversArtifact",
   one: {
     object: objMizuhoReview,
     metadata: {
-      apiName: "reviewedSources",
-      displayName: "reviewedSources",
-      pluralDisplayName: "reviewedSources",
+      apiName: "reviewedAttestations",
+      displayName: "reviewedAttestations",
+      pluralDisplayName: "reviewedAttestations",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objWaterSupplySource,
+    object: objWaterQualityAttestation,
     metadata: {
       apiName: "review",
       displayName: "review",
@@ -342,20 +401,66 @@ export const linkReviewCoversSource = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "reviewId",
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "mizuhoWaterSanitationToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "mizuhoWaterSanitationGovernedRecords",
+      displayName: "mizuhoWaterSanitationGovernedRecords",
+      pluralDisplayName: "mizuhoWaterSanitationGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objWaterSupplySource,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "mizuhoWaterSanitationToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "mizuhoWaterSanitationDomainItems",
+      displayName: "mizuhoWaterSanitationDomainItems",
+      pluralDisplayName: "mizuhoWaterSanitationDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objWaterSupplySource,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionRegisterWaterSource = defineCreateObjectAction({
   objectType: objWaterSupplySource,
   apiName: "register-water-source",
   displayName: "Register Water Source",
-  description: "Registers a new water supply source into the community distribution network with capacity and type metadata.",
+  description: "Formally register a new water supply source into the Mizuho community network with capacity and operational metadata.",
   status: "active",
   parameterConfiguration: {
+    entityId: reqStr(),
     sourceId: reqStr(),
-    sourceName: reqStr(),
     sourceType: reqStr(),
-    dailyCapacityLiters: reqInt(),
+    capacityLitersPerDay: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -368,13 +473,13 @@ export const actionFileQualityAttestation = defineCreateObjectAction({
   objectType: objWaterQualityAttestation,
   apiName: "file-quality-attestation",
   displayName: "File Water Quality Attestation",
-  description: "Records a formal water quality attestation with measured parameters and threshold compliance determination.",
+  description: "File a water quality attestation record documenting pH, turbidity, and residual chlorine measurements for a source.",
   status: "active",
   parameterConfiguration: {
+    entityId: reqStr(),
     attestationId: reqStr(),
     phLevel: reqDbl(),
     turbidityNtu: reqDbl(),
-    residualChlorineMgL: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -387,13 +492,32 @@ export const actionReportContaminationIncident = defineCreateObjectAction({
   objectType: objWaterContaminationIncident,
   apiName: "report-contamination-incident",
   displayName: "Report Contamination Incident",
-  description: "Logs a water contamination incident with severity classification and affected population estimate.",
+  description: "Report a new water contamination incident with severity classification and affected population estimate.",
   status: "active",
   parameterConfiguration: {
+    entityId: reqStr(),
     incidentId: reqStr(),
-    incidentType: reqStr(),
-    severityLevel: reqInt(),
-    affectedPopulationEstimate: reqInt(),
+    severityLevel: reqStr(),
+    affectedPopulationCount: reqInt(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionResolveContaminationIncident = defineCreateObjectAction({
+  objectType: objWaterContaminationIncident,
+  apiName: "resolve-contamination-incident",
+  displayName: "Resolve Contamination Incident",
+  description: "Mark a contamination incident as resolved after remediation actions have been verified.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    incidentId: reqStr(),
+    severityLevel: reqStr(),
+    affectedPopulationCount: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -406,12 +530,12 @@ export const actionApplyChlorinationTreatment = defineCreateObjectAction({
   objectType: objChlorinationProcess,
   apiName: "apply-chlorination-treatment",
   displayName: "Apply Chlorination Treatment",
-  description: "Records a chlorination treatment event with dose, contact time, and efficacy determination.",
+  description: "Initiate and record a chlorination treatment process with dosage and contact time parameters.",
   status: "active",
   parameterConfiguration: {
+    entityId: reqStr(),
     processId: reqStr(),
-    targetSourceId: reqStr(),
-    chlorineDoseMgL: reqDbl(),
+    dosageMgL: reqDbl(),
     contactTimeMinutes: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
@@ -425,32 +549,13 @@ export const actionConductGovernanceReview = defineCreateObjectAction({
   objectType: objMizuhoReview,
   apiName: "conduct-governance-review",
   displayName: "Conduct Governance Review",
-  description: "Initiates and records a periodic governance review covering operational compliance and findings.",
+  description: "Create a governance review record to validate and approve operational artifacts within the Mizuho substrate.",
   status: "active",
   parameterConfiguration: {
+    entityId: reqStr(),
     reviewId: reqStr(),
-    reviewPeriod: reqStr(),
-    findingsCount: reqInt(),
-    complianceScore: reqDbl(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionResolveContaminationIncident = defineCreateObjectAction({
-  objectType: objWaterContaminationIncident,
-  apiName: "resolve-contamination-incident",
-  displayName: "Resolve Contamination Incident",
-  description: "Marks a contamination incident as resolved after remediation actions have been verified.",
-  status: "active",
-  parameterConfiguration: {
-    incidentId: reqStr(),
-    incidentType: reqStr(),
-    severityLevel: reqInt(),
-    affectedPopulationEstimate: reqInt(),
+    reviewerRole: reqStr(),
+    decisionOutcome: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

@@ -17,15 +17,19 @@ import type {
 
 export namespace WaterContaminationIncident {
   export type PropertyKeys =
-    | 'affectedPopulationEstimate'
+    | 'affectedPopulationCount'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'incidentId'
-    | 'incidentType'
     | 'isResolved'
-    | 'reportedAt'
+    | 'ontologyVerificationState'
+    | 'reportedTimestamp'
+    | 'repositoryAnchorId'
+    | 'resolvedTimestamp'
     | 'severityLevel'
     | 'updatedAt'
     | 'validationDigest';
@@ -38,9 +42,15 @@ export namespace WaterContaminationIncident {
     /**
      *   property status: active
      *
-     *   display name: 'AffectedPopulationEstimate'
+     *   display name: 'AffectedPopulationCount'
      */
-    readonly affectedPopulationEstimate: $PropType['integer'] | undefined;
+    readonly affectedPopulationCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -53,6 +63,12 @@ export namespace WaterContaminationIncident {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -70,13 +86,7 @@ export namespace WaterContaminationIncident {
      *
      *   display name: 'IncidentId'
      */
-    readonly incidentId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'IncidentType'
-     */
-    readonly incidentType: $PropType['string'] | undefined;
+    readonly incidentId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +96,33 @@ export namespace WaterContaminationIncident {
     /**
      *   property status: active
      *
-     *   display name: 'ReportedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly reportedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReportedTimestamp'
+     */
+    readonly reportedTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ResolvedTimestamp'
+     */
+    readonly resolvedTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'SeverityLevel'
      */
-    readonly severityLevel: $PropType['integer'] | undefined;
+    readonly severityLevel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +156,16 @@ export interface WaterContaminationIncident extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'WaterContaminationIncident';
-  primaryKeyApiName: 'incidentId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: WaterContaminationIncident.ObjectSet;
     props: WaterContaminationIncident.Props;
     linksType: WaterContaminationIncident.Links;
     strictProps: WaterContaminationIncident.StrictProps;
-    requiredProps: 'incidentId';
+    requiredProps: 'entityId';
     apiName: 'WaterContaminationIncident';
-    description: 'A recorded incident of water quality breach or contamination event requiring remediation.';
+    description: 'A tracked incident record for detected or reported water contamination events requiring remediation.';
     displayName: 'Water Contamination Incident';
     icon: {
       type: 'blueprint';
@@ -146,24 +174,30 @@ export interface WaterContaminationIncident extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       affectedSources: $ObjectMetadata.Link<WaterSupplySource, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'incidentId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AffectedPopulationEstimate'
+       *   display name: 'AffectedPopulationCount'
        */
-      affectedPopulationEstimate: $PropertyDef<'integer', 'nullable', 'single'>;
+      affectedPopulationCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -176,6 +210,12 @@ export interface WaterContaminationIncident extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,13 +233,7 @@ export interface WaterContaminationIncident extends $ObjectTypeDefinition {
        *
        *   display name: 'IncidentId'
        */
-      incidentId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'IncidentType'
-       */
-      incidentType: $PropertyDef<'string', 'nullable', 'single'>;
+      incidentId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +243,33 @@ export interface WaterContaminationIncident extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ReportedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      reportedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReportedTimestamp'
+       */
+      reportedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ResolvedTimestamp'
+       */
+      resolvedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'SeverityLevel'
        */
-      severityLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      severityLevel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +285,7 @@ export interface WaterContaminationIncident extends $ObjectTypeDefinition {
     };
     rid: 'ri.WaterContaminationIncident';
     status: 'ACTIVE';
-    titleProperty: 'incidentId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +295,7 @@ export const WaterContaminationIncident = {
   type: 'object',
   apiName: 'WaterContaminationIncident',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'incidentId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.WaterContaminationIncident',

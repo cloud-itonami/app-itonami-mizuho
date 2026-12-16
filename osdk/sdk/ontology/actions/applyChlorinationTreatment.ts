@@ -11,17 +11,11 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace applyChlorinationTreatment {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    appliedAt: {
-      displayName: 'AppliedAt';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
-    };
-    chlorineDoseMgL: {
-      displayName: 'ChlorineDoseMgL';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
+      type: 'string';
     };
     contactTimeMinutes: {
       displayName: 'ContactTimeMinutes';
@@ -35,11 +29,23 @@ export namespace applyChlorinationTreatment {
       nullable: false;
       type: 'timestamp';
     };
+    dosageMgL: {
+      displayName: 'DosageMgL';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -53,11 +59,23 @@ export namespace applyChlorinationTreatment {
       nullable: false;
       type: 'string';
     };
-    isEffective: {
-      displayName: 'IsEffective';
+    initiationTimestamp: {
+      displayName: 'InitiationTimestamp';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    isTreatmentComplete: {
+      displayName: 'IsTreatmentComplete';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     processId: {
       displayName: 'ProcessId';
@@ -65,16 +83,10 @@ export namespace applyChlorinationTreatment {
       nullable: false;
       type: 'string';
     };
-    sourceId: {
-      displayName: 'SourceId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'string';
-    };
-    targetSourceId: {
-      displayName: 'TargetSourceId';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
     updatedAt: {
@@ -92,30 +104,34 @@ export namespace applyChlorinationTreatment {
   };
 
   /**
-   * Records a chlorination treatment event with dose, contact time, and efficacy determination.
+   * Initiate and record a chlorination treatment process with dosage and contact time parameters.
    */
   export interface Params {
-    readonly appliedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly chlorineDoseMgL: ActionParam.PrimitiveType<'double'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly contactTimeMinutes: ActionParam.PrimitiveType<'integer'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
+    readonly dosageMgL: ActionParam.PrimitiveType<'double'>;
+
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isEffective?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly initiationTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly isTreatmentComplete?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly processId: ActionParam.PrimitiveType<'string'>;
 
-    readonly sourceId?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly targetSourceId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace applyChlorinationTreatment {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Records a chlorination treatment event with dose, contact time, and efficacy determination.
+     * Initiate and record a chlorination treatment process with dosage and contact time parameters.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: applyChlorinationTreatment.Params,
@@ -140,30 +156,32 @@ export namespace applyChlorinationTreatment {
 }
 
 /**
- * Records a chlorination treatment event with dose, contact time, and efficacy determination.
+ * Initiate and record a chlorination treatment process with dosage and contact time parameters.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [appliedAt]
- * @param {ActionParam.PrimitiveType<"double">} chlorineDoseMgL
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"integer">} contactTimeMinutes
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"double">} dosageMgL
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isEffective]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [initiationTimestamp]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isTreatmentComplete]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} processId
- * @param {ActionParam.PrimitiveType<"string">} [sourceId]
- * @param {ActionParam.PrimitiveType<"string">} targetSourceId
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface applyChlorinationTreatment extends ActionDefinition<applyChlorinationTreatment.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'applyChlorinationTreatment';
-    description: 'Records a chlorination treatment event with dose, contact time, and efficacy determination.';
+    description: 'Initiate and record a chlorination treatment process with dosage and contact time parameters.';
     displayName: 'Apply Chlorination Treatment';
     modifiedEntities: {
       ChlorinationProcess: {

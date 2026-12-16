@@ -2,7 +2,7 @@
   "actionTypes": {
     "apply-chlorination-treatment": {
       "apiName": "apply-chlorination-treatment",
-      "description": "Records a chlorination treatment event with dose, contact time, and efficacy determination.",
+      "description": "Initiate and record a chlorination treatment process with dosage and contact time parameters.",
       "displayName": "Apply Chlorination Treatment",
       "operations": [
         {
@@ -11,22 +11,13 @@
         }
       ],
       "parameters": {
-        "appliedAt": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "AppliedAt",
+          "displayName": "CanonicalTargetId",
           "required": false,
-          "typeClasses": []
-        },
-        "chlorineDoseMgL": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "ChlorineDoseMgL",
-          "required": true,
           "typeClasses": []
         },
         "contactTimeMinutes": {
@@ -47,12 +38,30 @@
           "required": true,
           "typeClasses": []
         },
+        "dosageMgL": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "DosageMgL",
+          "required": true,
+          "typeClasses": []
+        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -118,12 +127,30 @@
             }
           }
         },
-        "isEffective": {
+        "initiationTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "InitiationTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "isTreatmentComplete": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsEffective",
+          "displayName": "IsTreatmentComplete",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -136,22 +163,13 @@
           "required": true,
           "typeClasses": []
         },
-        "sourceId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SourceId",
+          "displayName": "RepositoryAnchorId",
           "required": false,
-          "typeClasses": []
-        },
-        "targetSourceId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "TargetSourceId",
-          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -178,7 +196,7 @@
     },
     "conduct-governance-review": {
       "apiName": "conduct-governance-review",
-      "description": "Initiates and records a periodic governance review covering operational compliance and findings.",
+      "description": "Create a governance review record to validate and approve operational artifacts within the Mizuho substrate.",
       "displayName": "Conduct Governance Review",
       "operations": [
         {
@@ -187,21 +205,12 @@
         }
       ],
       "parameters": {
-        "complianceScore": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ComplianceScore",
-          "required": true,
-          "typeClasses": []
-        },
-        "conductedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ConductedAt",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -214,12 +223,30 @@
           "required": true,
           "typeClasses": []
         },
+        "decisionOutcome": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DecisionOutcome",
+          "required": true,
+          "typeClasses": []
+        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -249,15 +276,6 @@
               }
             }
           }
-        },
-        "findingsCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "FindingsCount",
-          "required": true,
-          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -294,12 +312,30 @@
             }
           }
         },
-        "isApproved": {
+        "isFinalized": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsApproved",
+          "displayName": "IsFinalized",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -312,12 +348,21 @@
           "required": true,
           "typeClasses": []
         },
-        "reviewPeriod": {
+        "reviewTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ReviewTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "reviewerRole": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReviewPeriod",
+          "displayName": "ReviewerRole",
           "required": true,
           "typeClasses": []
         },
@@ -345,7 +390,7 @@
     },
     "file-quality-attestation": {
       "apiName": "file-quality-attestation",
-      "description": "Records a formal water quality attestation with measured parameters and threshold compliance determination.",
+      "description": "File a water quality attestation record documenting pH, turbidity, and residual chlorine measurements for a source.",
       "displayName": "File Water Quality Attestation",
       "operations": [
         {
@@ -363,21 +408,21 @@
           "required": true,
           "typeClasses": []
         },
-        "attestedAt": {
+        "attestationTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "AttestedAt",
+          "displayName": "AttestationTimestamp",
           "required": false,
           "typeClasses": []
         },
-        "coliformCount": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ColiformCount",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -396,6 +441,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -461,12 +515,21 @@
             }
           }
         },
-        "passesThreshold": {
+        "isCompliant": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "PassesThreshold",
+          "displayName": "IsCompliant",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -479,21 +542,21 @@
           "required": true,
           "typeClasses": []
         },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "residualChlorineMgL": {
           "dataType": {
             "type": "double"
           },
           "description": "",
           "displayName": "ResidualChlorineMgL",
-          "required": true,
-          "typeClasses": []
-        },
-        "sourceId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SourceId",
           "required": false,
           "typeClasses": []
         },
@@ -530,7 +593,7 @@
     },
     "register-water-source": {
       "apiName": "register-water-source",
-      "description": "Registers a new water supply source into the community distribution network with capacity and type metadata.",
+      "description": "Formally register a new water supply source into the Mizuho community network with capacity and operational metadata.",
       "displayName": "Register Water Source",
       "operations": [
         {
@@ -539,6 +602,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "capacityLitersPerDay": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "CapacityLitersPerDay",
+          "required": true,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -548,21 +629,21 @@
           "required": true,
           "typeClasses": []
         },
-        "dailyCapacityLiters": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "DailyCapacityLiters",
-          "required": true,
-          "typeClasses": []
-        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -628,39 +709,39 @@
             }
           }
         },
-        "incidentId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "IncidentId",
-          "required": false,
-          "typeClasses": []
-        },
-        "isActive": {
+        "isOperational": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsActive",
+          "displayName": "IsOperational",
           "required": false,
           "typeClasses": []
         },
-        "registeredAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "RegisteredAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "reviewId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReviewId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "registrationTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RegistrationTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -670,15 +751,6 @@
           },
           "description": "",
           "displayName": "SourceId",
-          "required": true,
-          "typeClasses": []
-        },
-        "sourceName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SourceName",
           "required": true,
           "typeClasses": []
         },
@@ -715,7 +787,7 @@
     },
     "report-contamination-incident": {
       "apiName": "report-contamination-incident",
-      "description": "Logs a water contamination incident with severity classification and affected population estimate.",
+      "description": "Report a new water contamination incident with severity classification and affected population estimate.",
       "displayName": "Report Contamination Incident",
       "operations": [
         {
@@ -724,13 +796,22 @@
         }
       ],
       "parameters": {
-        "affectedPopulationEstimate": {
+        "affectedPopulationCount": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "AffectedPopulationEstimate",
+          "displayName": "AffectedPopulationCount",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -748,6 +829,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -822,15 +912,6 @@
           "required": true,
           "typeClasses": []
         },
-        "incidentType": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "IncidentType",
-          "required": true,
-          "typeClasses": []
-        },
         "isResolved": {
           "dataType": {
             "type": "boolean"
@@ -840,18 +921,45 @@
           "required": false,
           "typeClasses": []
         },
-        "reportedAt": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "reportedTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "ReportedAt",
+          "displayName": "ReportedTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "resolvedTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ResolvedTimestamp",
           "required": false,
           "typeClasses": []
         },
         "severityLevel": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
           "displayName": "SeverityLevel",
@@ -882,7 +990,7 @@
     },
     "resolve-contamination-incident": {
       "apiName": "resolve-contamination-incident",
-      "description": "Marks a contamination incident as resolved after remediation actions have been verified.",
+      "description": "Mark a contamination incident as resolved after remediation actions have been verified.",
       "displayName": "Resolve Contamination Incident",
       "operations": [
         {
@@ -891,13 +999,22 @@
         }
       ],
       "parameters": {
-        "affectedPopulationEstimate": {
+        "affectedPopulationCount": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "AffectedPopulationEstimate",
+          "displayName": "AffectedPopulationCount",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -915,6 +1032,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -989,15 +1115,6 @@
           "required": true,
           "typeClasses": []
         },
-        "incidentType": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "IncidentType",
-          "required": true,
-          "typeClasses": []
-        },
         "isResolved": {
           "dataType": {
             "type": "boolean"
@@ -1007,18 +1124,45 @@
           "required": false,
           "typeClasses": []
         },
-        "reportedAt": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "reportedTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "ReportedAt",
+          "displayName": "ReportedTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "resolvedTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ResolvedTimestamp",
           "required": false,
           "typeClasses": []
         },
         "severityLevel": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
           "displayName": "SeverityLevel",
@@ -1050,117 +1194,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-mizuho under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "ChlorinationProcess": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1172,8 +1308,8 @@
           "apiName": "source",
           "cardinality": "ONE",
           "displayName": "source",
-          "foreignKeyPropertyApiName": "sourceId",
-          "linkTypeRid": "ri.WaterSupplySource.source-treated-by-chlorination.ChlorinationProcess",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.WaterSupplySource.source-has-chlorination.ChlorinationProcess",
           "objectTypeApiName": "WaterSupplySource",
           "status": "ACTIVE"
         }
@@ -1182,34 +1318,22 @@
         "aliases": [],
         "apiName": "ChlorinationProcess",
         "datasources": [],
-        "description": "A record of chlorination treatment applied to water at a given point in the distribution system.",
-        "displayName": "Chlorination Process",
+        "description": "A record of chlorination treatment applied to a water supply source or distribution segment.",
+        "displayName": "Chlorination Treatment Process",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "processId",
+        "primaryKey": "entityId",
         "properties": {
-          "appliedAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "AppliedAt",
-            "rid": "ri.ChlorinationProcess.appliedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "chlorineDoseMgL": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "ChlorineDoseMgL",
-            "rid": "ri.ChlorinationProcess.chlorineDoseMgL",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ChlorinationProcess.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1240,12 +1364,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "dosageMgL": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "DosageMgL",
+            "rid": "ri.ChlorinationProcess.dosageMgL",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
             "rid": "ri.ChlorinationProcess.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.ChlorinationProcess.entityId",
             "status": {
               "type": "active"
             },
@@ -1276,12 +1424,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isEffective": {
+          "initiationTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "InitiationTimestamp",
+            "rid": "ri.ChlorinationProcess.initiationTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isTreatmentComplete": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsEffective",
-            "rid": "ri.ChlorinationProcess.isEffective",
+            "displayName": "IsTreatmentComplete",
+            "rid": "ri.ChlorinationProcess.isTreatmentComplete",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ChlorinationProcess.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1300,24 +1472,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SourceId",
-            "rid": "ri.ChlorinationProcess.sourceId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "targetSourceId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "TargetSourceId",
-            "rid": "ri.ChlorinationProcess.targetSourceId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ChlorinationProcess.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1351,14 +1511,14 @@
         },
         "rid": "ri.ChlorinationProcess",
         "status": "ACTIVE",
-        "titleProperty": "processId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "MizuhoReview": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1367,11 +1527,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "reviewedSources",
+          "apiName": "reviewedAttestations",
           "cardinality": "MANY",
-          "displayName": "reviewedSources",
-          "linkTypeRid": "ri.MizuhoReview.review-covers-source.WaterSupplySource",
-          "objectTypeApiName": "WaterSupplySource",
+          "displayName": "reviewedAttestations",
+          "linkTypeRid": "ri.MizuhoReview.review-covers-artifact.WaterQualityAttestation",
+          "objectTypeApiName": "WaterQualityAttestation",
           "status": "ACTIVE"
         }
       ],
@@ -1379,7 +1539,7 @@
         "aliases": [],
         "apiName": "MizuhoReview",
         "datasources": [],
-        "description": "A periodic governance review record for the mizuho actor's operations and compliance posture.",
+        "description": "A governance review record for validating ontology artifacts and operational decisions within the Mizuho substrate.",
         "displayName": "Mizuho Governance Review",
         "icon": {
           "color": "#2D72D2",
@@ -1387,26 +1547,14 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "reviewId",
+        "primaryKey": "entityId",
         "properties": {
-          "complianceScore": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "ComplianceScore",
-            "rid": "ri.MizuhoReview.complianceScore",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "conductedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "ConductedAt",
-            "rid": "ri.MizuhoReview.conductedAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MizuhoReview.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1425,12 +1573,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "decisionOutcome": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DecisionOutcome",
+            "rid": "ri.MizuhoReview.decisionOutcome",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
             "rid": "ri.MizuhoReview.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.MizuhoReview.entityId",
             "status": {
               "type": "active"
             },
@@ -1449,18 +1621,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "findingsCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "FindingsCount",
-            "rid": "ri.MizuhoReview.findingsCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1473,12 +1633,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isApproved": {
+          "isFinalized": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsApproved",
-            "rid": "ri.MizuhoReview.isApproved",
+            "displayName": "IsFinalized",
+            "rid": "ri.MizuhoReview.isFinalized",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MizuhoReview.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MizuhoReview.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1497,12 +1681,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reviewPeriod": {
+          "reviewTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ReviewTimestamp",
+            "rid": "ri.MizuhoReview.reviewTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reviewerRole": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReviewPeriod",
-            "rid": "ri.MizuhoReview.reviewPeriod",
+            "displayName": "ReviewerRole",
+            "rid": "ri.MizuhoReview.reviewerRole",
             "status": {
               "type": "active"
             },
@@ -1536,14 +1732,14 @@
         },
         "rid": "ri.MizuhoReview",
         "status": "ACTIVE",
-        "titleProperty": "reviewId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "WastewaterDischargeAttestation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1555,7 +1751,7 @@
           "apiName": "source",
           "cardinality": "ONE",
           "displayName": "source",
-          "foreignKeyPropertyApiName": "sourceId",
+          "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.WaterSupplySource.source-discharges-wastewater.WastewaterDischargeAttestation",
           "objectTypeApiName": "WaterSupplySource",
           "status": "ACTIVE"
@@ -1565,7 +1761,7 @@
         "aliases": [],
         "apiName": "WastewaterDischargeAttestation",
         "datasources": [],
-        "description": "A formal record of permitted wastewater discharge volumes and quality parameters.",
+        "description": "A formal attestation documenting compliance of wastewater discharge parameters.",
         "displayName": "Wastewater Discharge Attestation",
         "icon": {
           "color": "#2D72D2",
@@ -1573,7 +1769,7 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "dischargeId",
+        "primaryKey": "entityId",
         "properties": {
           "bodMgL": {
             "dataType": {
@@ -1581,6 +1777,18 @@
             },
             "displayName": "BodMgL",
             "rid": "ri.WastewaterDischargeAttestation.bodMgL",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.WastewaterDischargeAttestation.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1611,36 +1819,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "dischargeId": {
+          "dischargeAttestationId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "DischargeId",
-            "rid": "ri.WastewaterDischargeAttestation.dischargeId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "dischargeVolumeLiters": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "DischargeVolumeLiters",
-            "rid": "ri.WastewaterDischargeAttestation.dischargeVolumeLiters",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "dischargedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "DischargedAt",
-            "rid": "ri.WastewaterDischargeAttestation.dischargedAt",
+            "displayName": "DischargeAttestationId",
+            "rid": "ri.WastewaterDischargeAttestation.dischargeAttestationId",
             "status": {
               "type": "active"
             },
@@ -1659,12 +1843,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.WastewaterDischargeAttestation.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
             },
             "displayName": "ExecutionMode",
             "rid": "ri.WastewaterDischargeAttestation.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "filingTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "FilingTimestamp",
+            "rid": "ri.WastewaterDischargeAttestation.filingTimestamp",
             "status": {
               "type": "active"
             },
@@ -1683,12 +1891,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceId": {
+          "isDischargePermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsDischargePermitted",
+            "rid": "ri.WastewaterDischargeAttestation.isDischargePermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SourceId",
-            "rid": "ri.WastewaterDischargeAttestation.sourceId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.WastewaterDischargeAttestation.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.WastewaterDischargeAttestation.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "totalSuspendedSolidsMgL": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "TotalSuspendedSolidsMgL",
+            "rid": "ri.WastewaterDischargeAttestation.totalSuspendedSolidsMgL",
             "status": {
               "type": "active"
             },
@@ -1718,30 +1962,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "withinPermit": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "WithinPermit",
-            "rid": "ri.WastewaterDischargeAttestation.withinPermit",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.WastewaterDischargeAttestation",
         "status": "ACTIVE",
-        "titleProperty": "dischargeId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "WaterContaminationIncident": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1762,7 +1994,7 @@
         "aliases": [],
         "apiName": "WaterContaminationIncident",
         "datasources": [],
-        "description": "A recorded incident of water quality breach or contamination event requiring remediation.",
+        "description": "A tracked incident record for detected or reported water contamination events requiring remediation.",
         "displayName": "Water Contamination Incident",
         "icon": {
           "color": "#2D72D2",
@@ -1770,14 +2002,26 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "incidentId",
+        "primaryKey": "entityId",
         "properties": {
-          "affectedPopulationEstimate": {
+          "affectedPopulationCount": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "AffectedPopulationEstimate",
-            "rid": "ri.WaterContaminationIncident.affectedPopulationEstimate",
+            "displayName": "AffectedPopulationCount",
+            "rid": "ri.WaterContaminationIncident.affectedPopulationCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.WaterContaminationIncident.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1802,6 +2046,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.WaterContaminationIncident.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.WaterContaminationIncident.entityId",
             "status": {
               "type": "active"
             },
@@ -1844,18 +2100,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "incidentType": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "IncidentType",
-            "rid": "ri.WaterContaminationIncident.incidentType",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "isResolved": {
             "dataType": {
               "type": "boolean"
@@ -1868,12 +2112,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reportedAt": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.WaterContaminationIncident.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reportedTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "ReportedAt",
-            "rid": "ri.WaterContaminationIncident.reportedAt",
+            "displayName": "ReportedTimestamp",
+            "rid": "ri.WaterContaminationIncident.reportedTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.WaterContaminationIncident.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "resolvedTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ResolvedTimestamp",
+            "rid": "ri.WaterContaminationIncident.resolvedTimestamp",
             "status": {
               "type": "active"
             },
@@ -1882,7 +2162,7 @@
           },
           "severityLevel": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
             "displayName": "SeverityLevel",
             "rid": "ri.WaterContaminationIncident.severityLevel",
@@ -1919,14 +2199,14 @@
         },
         "rid": "ri.WaterContaminationIncident",
         "status": "ACTIVE",
-        "titleProperty": "incidentId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "WaterQualityAttestation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1938,9 +2218,18 @@
           "apiName": "source",
           "cardinality": "ONE",
           "displayName": "source",
-          "foreignKeyPropertyApiName": "sourceId",
+          "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.WaterSupplySource.source-has-attestation.WaterQualityAttestation",
           "objectTypeApiName": "WaterSupplySource",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "review",
+          "cardinality": "ONE",
+          "displayName": "review",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.MizuhoReview.review-covers-artifact.WaterQualityAttestation",
+          "objectTypeApiName": "MizuhoReview",
           "status": "ACTIVE"
         }
       ],
@@ -1956,7 +2245,7 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "attestationId",
+        "primaryKey": "entityId",
         "properties": {
           "attestationId": {
             "dataType": {
@@ -1970,24 +2259,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "attestedAt": {
+          "attestationTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "AttestedAt",
-            "rid": "ri.WaterQualityAttestation.attestedAt",
+            "displayName": "AttestationTimestamp",
+            "rid": "ri.WaterQualityAttestation.attestationTimestamp",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "coliformCount": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "ColiformCount",
-            "rid": "ri.WaterQualityAttestation.coliformCount",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.WaterQualityAttestation.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2018,6 +2307,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.WaterQualityAttestation.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -2042,12 +2343,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "passesThreshold": {
+          "isCompliant": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "PassesThreshold",
-            "rid": "ri.WaterQualityAttestation.passesThreshold",
+            "displayName": "IsCompliant",
+            "rid": "ri.WaterQualityAttestation.isCompliant",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.WaterQualityAttestation.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -2066,24 +2379,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "residualChlorineMgL": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "ResidualChlorineMgL",
-            "rid": "ri.WaterQualityAttestation.residualChlorineMgL",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.WaterQualityAttestation.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceId": {
+          "residualChlorineMgL": {
             "dataType": {
-              "type": "string"
+              "type": "double"
             },
-            "displayName": "SourceId",
-            "rid": "ri.WaterQualityAttestation.sourceId",
+            "displayName": "ResidualChlorineMgL",
+            "rid": "ri.WaterQualityAttestation.residualChlorineMgL",
             "status": {
               "type": "active"
             },
@@ -2129,14 +2442,14 @@
         },
         "rid": "ri.WaterQualityAttestation",
         "status": "ACTIVE",
-        "titleProperty": "attestationId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "WaterSupplySource": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2156,7 +2469,7 @@
           "apiName": "chlorinationProcesses",
           "cardinality": "MANY",
           "displayName": "chlorinationProcesses",
-          "linkTypeRid": "ri.WaterSupplySource.source-treated-by-chlorination.ChlorinationProcess",
+          "linkTypeRid": "ri.WaterSupplySource.source-has-chlorination.ChlorinationProcess",
           "objectTypeApiName": "ChlorinationProcess",
           "status": "ACTIVE"
         },
@@ -2164,26 +2477,35 @@
           "apiName": "incident",
           "cardinality": "ONE",
           "displayName": "incident",
-          "foreignKeyPropertyApiName": "incidentId",
+          "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.WaterContaminationIncident.incident-affects-source.WaterSupplySource",
           "objectTypeApiName": "WaterContaminationIncident",
           "status": "ACTIVE"
         },
         {
-          "apiName": "dischargeRecords",
+          "apiName": "dischargeAttestations",
           "cardinality": "MANY",
-          "displayName": "dischargeRecords",
+          "displayName": "dischargeAttestations",
           "linkTypeRid": "ri.WaterSupplySource.source-discharges-wastewater.WastewaterDischargeAttestation",
           "objectTypeApiName": "WastewaterDischargeAttestation",
           "status": "ACTIVE"
         },
         {
-          "apiName": "review",
+          "apiName": "repositoryAnchor",
           "cardinality": "ONE",
-          "displayName": "review",
-          "foreignKeyPropertyApiName": "reviewId",
-          "linkTypeRid": "ri.MizuhoReview.review-covers-source.WaterSupplySource",
-          "objectTypeApiName": "MizuhoReview",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.mizuho-water-sanitation-to-repository-anchor.WaterSupplySource",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.mizuho-water-sanitation-to-canonical-parent.WaterSupplySource",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -2191,7 +2513,7 @@
         "aliases": [],
         "apiName": "WaterSupplySource",
         "datasources": [],
-        "description": "A registered water source (well, spring, river intake, or municipal connection) that feeds the community distribution network.",
+        "description": "A registered water source (well, spring, river intake, or municipal connection) serving the Mizuho community water network.",
         "displayName": "Water Supply Source",
         "icon": {
           "color": "#2D72D2",
@@ -2199,8 +2521,32 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "sourceId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.WaterSupplySource.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "capacityLitersPerDay": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "CapacityLitersPerDay",
+            "rid": "ri.WaterSupplySource.capacityLitersPerDay",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -2213,24 +2559,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "dailyCapacityLiters": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "DailyCapacityLiters",
-            "rid": "ri.WaterSupplySource.dailyCapacityLiters",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
             "rid": "ri.WaterSupplySource.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.WaterSupplySource.entityId",
             "status": {
               "type": "active"
             },
@@ -2261,48 +2607,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "incidentId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "IncidentId",
-            "rid": "ri.WaterSupplySource.incidentId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "isActive": {
+          "isOperational": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsActive",
-            "rid": "ri.WaterSupplySource.isActive",
+            "displayName": "IsOperational",
+            "rid": "ri.WaterSupplySource.isOperational",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "registeredAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "RegisteredAt",
-            "rid": "ri.WaterSupplySource.registeredAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "reviewId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReviewId",
-            "rid": "ri.WaterSupplySource.reviewId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.WaterSupplySource.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registrationTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RegistrationTimestamp",
+            "rid": "ri.WaterSupplySource.registrationTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.WaterSupplySource.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2315,18 +2661,6 @@
             },
             "displayName": "SourceId",
             "rid": "ri.WaterSupplySource.sourceId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "sourceName": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "SourceName",
-            "rid": "ri.WaterSupplySource.sourceName",
             "status": {
               "type": "active"
             },
@@ -2372,57 +2706,179 @@
         },
         "rid": "ri.WaterSupplySource",
         "status": "ACTIVE",
-        "titleProperty": "sourceId"
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "mizuhoWaterSanitationGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "mizuhoWaterSanitationGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.mizuho-water-sanitation-to-repository-anchor.WaterSupplySource",
+          "objectTypeApiName": "WaterSupplySource",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "mizuhoWaterSanitationDomainItems",
+          "cardinality": "MANY",
+          "displayName": "mizuhoWaterSanitationDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.mizuho-water-sanitation-to-canonical-parent.WaterSupplySource",
+          "objectTypeApiName": "WaterSupplySource",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiMizuho",
-    "description": "Governed ontology for community water supply operations, quality attestations, contamination incidents, and chlorination processes within the Itonami public-operations plane.",
+    "description": "Governed ontology for community water supply, quality attestation, contamination incident management, and chlorination treatment operations within the Itonami public-operations plane.",
     "displayName": "Mizuho Water & Sanitation Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-mizuho-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

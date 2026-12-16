@@ -18,18 +18,21 @@ import type {
 export namespace WastewaterDischargeAttestation {
   export type PropertyKeys =
     | 'bodMgL'
+    | 'canonicalTargetId'
     | 'codMgL'
     | 'createdAt'
-    | 'dischargedAt'
-    | 'dischargeId'
-    | 'dischargeVolumeLiters'
+    | 'dischargeAttestationId'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
+    | 'filingTimestamp'
     | 'governanceStatus'
-    | 'sourceId'
+    | 'isDischargePermitted'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'totalSuspendedSolidsMgL'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'withinPermit';
+    | 'validationDigest';
 
   export interface Links {
     readonly source: $SingleLinkAccessor<WaterSupplySource>;
@@ -45,6 +48,12 @@ export namespace WastewaterDischargeAttestation {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CodMgL'
      */
     readonly codMgL: $PropType['double'] | undefined;
@@ -57,21 +66,9 @@ export namespace WastewaterDischargeAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'DischargedAt'
+     *   display name: 'DischargeAttestationId'
      */
-    readonly dischargedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DischargeId'
-     */
-    readonly dischargeId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'DischargeVolumeLiters'
-     */
-    readonly dischargeVolumeLiters: $PropType['integer'] | undefined;
+    readonly dischargeAttestationId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -81,9 +78,21 @@ export namespace WastewaterDischargeAttestation {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'FilingTimestamp'
+     */
+    readonly filingTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -93,9 +102,27 @@ export namespace WastewaterDischargeAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'SourceId'
+     *   display name: 'IsDischargePermitted'
      */
-    readonly sourceId: $PropType['string'] | undefined;
+    readonly isDischargePermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TotalSuspendedSolidsMgL'
+     */
+    readonly totalSuspendedSolidsMgL: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -108,12 +135,6 @@ export namespace WastewaterDischargeAttestation {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WithinPermit'
-     */
-    readonly withinPermit: $PropType['boolean'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -138,16 +159,16 @@ export interface WastewaterDischargeAttestation extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'WastewaterDischargeAttestation';
-  primaryKeyApiName: 'dischargeId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: WastewaterDischargeAttestation.ObjectSet;
     props: WastewaterDischargeAttestation.Props;
     linksType: WastewaterDischargeAttestation.Links;
     strictProps: WastewaterDischargeAttestation.StrictProps;
-    requiredProps: 'dischargeId';
+    requiredProps: 'entityId';
     apiName: 'WastewaterDischargeAttestation';
-    description: 'A formal record of permitted wastewater discharge volumes and quality parameters.';
+    description: 'A formal attestation documenting compliance of wastewater discharge parameters.';
     displayName: 'Wastewater Discharge Attestation';
     icon: {
       type: 'blueprint';
@@ -156,16 +177,16 @@ export interface WastewaterDischargeAttestation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       source: $ObjectMetadata.Link<WaterSupplySource, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'dischargeId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
@@ -174,6 +195,12 @@ export interface WastewaterDischargeAttestation extends $ObjectTypeDefinition {
        *   display name: 'BodMgL'
        */
       bodMgL: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,21 +216,9 @@ export interface WastewaterDischargeAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DischargedAt'
+       *   display name: 'DischargeAttestationId'
        */
-      dischargedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DischargeId'
-       */
-      dischargeId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DischargeVolumeLiters'
-       */
-      dischargeVolumeLiters: $PropertyDef<'integer', 'nullable', 'single'>;
+      dischargeAttestationId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,9 +228,21 @@ export interface WastewaterDischargeAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'FilingTimestamp'
+       */
+      filingTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -225,9 +252,27 @@ export interface WastewaterDischargeAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SourceId'
+       *   display name: 'IsDischargePermitted'
        */
-      sourceId: $PropertyDef<'string', 'nullable', 'single'>;
+      isDischargePermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TotalSuspendedSolidsMgL'
+       */
+      totalSuspendedSolidsMgL: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -240,16 +285,10 @@ export interface WastewaterDischargeAttestation extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WithinPermit'
-       */
-      withinPermit: $PropertyDef<'boolean', 'nullable', 'single'>;
     };
     rid: 'ri.WastewaterDischargeAttestation';
     status: 'ACTIVE';
-    titleProperty: 'dischargeId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -259,7 +298,7 @@ export const WastewaterDischargeAttestation = {
   type: 'object',
   apiName: 'WastewaterDischargeAttestation',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'dischargeId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.WastewaterDischargeAttestation',

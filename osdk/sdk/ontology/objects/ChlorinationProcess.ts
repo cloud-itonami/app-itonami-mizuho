@@ -17,17 +17,19 @@ import type {
 
 export namespace ChlorinationProcess {
   export type PropertyKeys =
-    | 'appliedAt'
-    | 'chlorineDoseMgL'
+    | 'canonicalTargetId'
     | 'contactTimeMinutes'
     | 'createdAt'
+    | 'dosageMgL'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isEffective'
+    | 'initiationTimestamp'
+    | 'isTreatmentComplete'
+    | 'ontologyVerificationState'
     | 'processId'
-    | 'sourceId'
-    | 'targetSourceId'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -39,15 +41,9 @@ export namespace ChlorinationProcess {
     /**
      *   property status: active
      *
-     *   display name: 'AppliedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly appliedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ChlorineDoseMgL'
-     */
-    readonly chlorineDoseMgL: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -63,9 +59,21 @@ export namespace ChlorinationProcess {
     /**
      *   property status: active
      *
+     *   display name: 'DosageMgL'
+     */
+    readonly dosageMgL: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -81,27 +89,33 @@ export namespace ChlorinationProcess {
     /**
      *   property status: active
      *
-     *   display name: 'IsEffective'
+     *   display name: 'InitiationTimestamp'
      */
-    readonly isEffective: $PropType['boolean'] | undefined;
+    readonly initiationTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'IsTreatmentComplete'
+     */
+    readonly isTreatmentComplete: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ProcessId'
      */
-    readonly processId: $PropType['string'];
+    readonly processId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sourceId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TargetSourceId'
-     */
-    readonly targetSourceId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -135,17 +149,17 @@ export interface ChlorinationProcess extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'ChlorinationProcess';
-  primaryKeyApiName: 'processId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: ChlorinationProcess.ObjectSet;
     props: ChlorinationProcess.Props;
     linksType: ChlorinationProcess.Links;
     strictProps: ChlorinationProcess.StrictProps;
-    requiredProps: 'processId';
+    requiredProps: 'entityId';
     apiName: 'ChlorinationProcess';
-    description: 'A record of chlorination treatment applied to water at a given point in the distribution system.';
-    displayName: 'Chlorination Process';
+    description: 'A record of chlorination treatment applied to a water supply source or distribution segment.';
+    displayName: 'Chlorination Treatment Process';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,30 +167,24 @@ export interface ChlorinationProcess extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       source: $ObjectMetadata.Link<WaterSupplySource, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'processId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AppliedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      appliedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ChlorineDoseMgL'
-       */
-      chlorineDoseMgL: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,9 +200,21 @@ export interface ChlorinationProcess extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'DosageMgL'
+       */
+      dosageMgL: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,27 +230,33 @@ export interface ChlorinationProcess extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsEffective'
+       *   display name: 'InitiationTimestamp'
        */
-      isEffective: $PropertyDef<'boolean', 'nullable', 'single'>;
+      initiationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'IsTreatmentComplete'
+       */
+      isTreatmentComplete: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ProcessId'
        */
-      processId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      processId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceId'
+       *   display name: 'RepositoryAnchorId'
        */
-      sourceId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TargetSourceId'
-       */
-      targetSourceId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,7 +272,7 @@ export interface ChlorinationProcess extends $ObjectTypeDefinition {
     };
     rid: 'ri.ChlorinationProcess';
     status: 'ACTIVE';
-    titleProperty: 'processId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -256,7 +282,7 @@ export const ChlorinationProcess = {
   type: 'object',
   apiName: 'ChlorinationProcess',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'processId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.ChlorinationProcess',

@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { WaterSupplySource } from './WaterSupplySource.js';
+import type { MizuhoReview } from './MizuhoReview.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,21 +19,24 @@ import type {
 export namespace WaterQualityAttestation {
   export type PropertyKeys =
     | 'attestationId'
-    | 'attestedAt'
-    | 'coliformCount'
+    | 'attestationTimestamp'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'passesThreshold'
+    | 'isCompliant'
+    | 'ontologyVerificationState'
     | 'phLevel'
+    | 'repositoryAnchorId'
     | 'residualChlorineMgL'
-    | 'sourceId'
     | 'turbidityNtu'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly review: $SingleLinkAccessor<MizuhoReview>;
     readonly source: $SingleLinkAccessor<WaterSupplySource>;
   }
 
@@ -42,19 +46,19 @@ export namespace WaterQualityAttestation {
      *
      *   display name: 'AttestationId'
      */
-    readonly attestationId: $PropType['string'];
+    readonly attestationId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AttestedAt'
+     *   display name: 'AttestationTimestamp'
      */
-    readonly attestedAt: $PropType['timestamp'] | undefined;
+    readonly attestationTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ColiformCount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly coliformCount: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -70,6 +74,12 @@ export namespace WaterQualityAttestation {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -82,9 +92,15 @@ export namespace WaterQualityAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'PassesThreshold'
+     *   display name: 'IsCompliant'
      */
-    readonly passesThreshold: $PropType['boolean'] | undefined;
+    readonly isCompliant: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -94,15 +110,15 @@ export namespace WaterQualityAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'ResidualChlorineMgL'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly residualChlorineMgL: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceId'
+     *   display name: 'ResidualChlorineMgL'
      */
-    readonly sourceId: $PropType['string'] | undefined;
+    readonly residualChlorineMgL: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -142,14 +158,14 @@ export interface WaterQualityAttestation extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'WaterQualityAttestation';
-  primaryKeyApiName: 'attestationId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: WaterQualityAttestation.ObjectSet;
     props: WaterQualityAttestation.Props;
     linksType: WaterQualityAttestation.Links;
     strictProps: WaterQualityAttestation.StrictProps;
-    requiredProps: 'attestationId';
+    requiredProps: 'entityId';
     apiName: 'WaterQualityAttestation';
     description: 'A formal attestation record documenting water quality parameters for a given source or distribution point.';
     displayName: 'Water Quality Attestation';
@@ -160,16 +176,17 @@ export interface WaterQualityAttestation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      review: $ObjectMetadata.Link<MizuhoReview, false>;
       source: $ObjectMetadata.Link<WaterSupplySource, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'attestationId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
@@ -177,19 +194,19 @@ export interface WaterQualityAttestation extends $ObjectTypeDefinition {
        *
        *   display name: 'AttestationId'
        */
-      attestationId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      attestationId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AttestedAt'
+       *   display name: 'AttestationTimestamp'
        */
-      attestedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      attestationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ColiformCount'
+       *   display name: 'CanonicalTargetId'
        */
-      coliformCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -205,6 +222,12 @@ export interface WaterQualityAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -217,9 +240,15 @@ export interface WaterQualityAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PassesThreshold'
+       *   display name: 'IsCompliant'
        */
-      passesThreshold: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isCompliant: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -229,15 +258,15 @@ export interface WaterQualityAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ResidualChlorineMgL'
+       *   display name: 'RepositoryAnchorId'
        */
-      residualChlorineMgL: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceId'
+       *   display name: 'ResidualChlorineMgL'
        */
-      sourceId: $PropertyDef<'string', 'nullable', 'single'>;
+      residualChlorineMgL: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -259,7 +288,7 @@ export interface WaterQualityAttestation extends $ObjectTypeDefinition {
     };
     rid: 'ri.WaterQualityAttestation';
     status: 'ACTIVE';
-    titleProperty: 'attestationId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -269,7 +298,7 @@ export const WaterQualityAttestation = {
   type: 'object',
   apiName: 'WaterQualityAttestation',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'attestationId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.WaterQualityAttestation',
