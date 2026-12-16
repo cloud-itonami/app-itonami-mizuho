@@ -11,11 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace resolveContaminationIncident {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    affectedPopulationEstimate: {
-      displayName: 'AffectedPopulationEstimate';
+    affectedPopulationCount: {
+      displayName: 'AffectedPopulationCount';
       multiplicity: false;
       nullable: false;
       type: 'integer';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -28,6 +34,12 @@ export namespace resolveContaminationIncident {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -47,20 +59,32 @@ export namespace resolveContaminationIncident {
       nullable: false;
       type: 'string';
     };
-    incidentType: {
-      displayName: 'IncidentType';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     isResolved: {
       displayName: 'IsResolved';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    reportedAt: {
-      displayName: 'ReportedAt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    reportedTimestamp: {
+      displayName: 'ReportedTimestamp';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    resolvedTimestamp: {
+      displayName: 'ResolvedTimestamp';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
@@ -69,7 +93,7 @@ export namespace resolveContaminationIncident {
       displayName: 'SeverityLevel';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,14 +110,18 @@ export namespace resolveContaminationIncident {
   };
 
   /**
-   * Marks a contamination incident as resolved after remediation actions have been verified.
+   * Mark a contamination incident as resolved after remediation actions have been verified.
    */
   export interface Params {
-    readonly affectedPopulationEstimate: ActionParam.PrimitiveType<'integer'>;
+    readonly affectedPopulationCount: ActionParam.PrimitiveType<'integer'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
@@ -101,13 +129,17 @@ export namespace resolveContaminationIncident {
 
     readonly incidentId: ActionParam.PrimitiveType<'string'>;
 
-    readonly incidentType: ActionParam.PrimitiveType<'string'>;
-
     readonly isResolved?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly reportedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly severityLevel: ActionParam.PrimitiveType<'integer'>;
+    readonly reportedTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly resolvedTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly severityLevel: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace resolveContaminationIncident {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a contamination incident as resolved after remediation actions have been verified.
+     * Mark a contamination incident as resolved after remediation actions have been verified.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: resolveContaminationIncident.Params,
@@ -132,29 +164,33 @@ export namespace resolveContaminationIncident {
 }
 
 /**
- * Marks a contamination incident as resolved after remediation actions have been verified.
+ * Mark a contamination incident as resolved after remediation actions have been verified.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"integer">} affectedPopulationEstimate
+ * @param {ActionParam.PrimitiveType<"integer">} affectedPopulationCount
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"string">} incidentId
- * @param {ActionParam.PrimitiveType<"string">} incidentType
  * @param {ActionParam.PrimitiveType<"boolean">} [isResolved]
- * @param {ActionParam.PrimitiveType<"timestamp">} [reportedAt]
- * @param {ActionParam.PrimitiveType<"integer">} severityLevel
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [reportedTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [resolvedTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} severityLevel
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface resolveContaminationIncident extends ActionDefinition<resolveContaminationIncident.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'resolveContaminationIncident';
-    description: 'Marks a contamination incident as resolved after remediation actions have been verified.';
+    description: 'Mark a contamination incident as resolved after remediation actions have been verified.';
     displayName: 'Resolve Contamination Incident';
     modifiedEntities: {
       WaterContaminationIncident: {

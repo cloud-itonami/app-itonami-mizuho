@@ -11,23 +11,35 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerWaterSource {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    capacityLitersPerDay: {
+      displayName: 'CapacityLitersPerDay';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    dailyCapacityLiters: {
-      displayName: 'DailyCapacityLiters';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -41,38 +53,32 @@ export namespace registerWaterSource {
       nullable: false;
       type: 'string';
     };
-    incidentId: {
-      displayName: 'IncidentId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    isActive: {
-      displayName: 'IsActive';
+    isOperational: {
+      displayName: 'IsOperational';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    registeredAt: {
-      displayName: 'RegisteredAt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    registrationTimestamp: {
+      displayName: 'RegistrationTimestamp';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    reviewId: {
-      displayName: 'ReviewId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
     sourceId: {
       displayName: 'SourceId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    sourceName: {
-      displayName: 'SourceName';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -98,30 +104,32 @@ export namespace registerWaterSource {
   };
 
   /**
-   * Registers a new water supply source into the community distribution network with capacity and type metadata.
+   * Formally register a new water supply source into the Mizuho community network with capacity and operational metadata.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly capacityLitersPerDay: ActionParam.PrimitiveType<'double'>;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly dailyCapacityLiters: ActionParam.PrimitiveType<'integer'>;
-
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly incidentId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly isOperational?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly registeredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly registrationTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly reviewId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly sourceId: ActionParam.PrimitiveType<'string'>;
-
-    readonly sourceName: ActionParam.PrimitiveType<'string'>;
 
     readonly sourceType: ActionParam.PrimitiveType<'string'>;
 
@@ -133,7 +141,7 @@ export namespace registerWaterSource {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new water supply source into the community distribution network with capacity and type metadata.
+     * Formally register a new water supply source into the Mizuho community network with capacity and operational metadata.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerWaterSource.Params,
@@ -148,23 +156,24 @@ export namespace registerWaterSource {
 }
 
 /**
- * Registers a new water supply source into the community distribution network with capacity and type metadata.
+ * Formally register a new water supply source into the Mizuho community network with capacity and operational metadata.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"double">} capacityLitersPerDay
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"integer">} dailyCapacityLiters
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [incidentId]
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"timestamp">} [registeredAt]
- * @param {ActionParam.PrimitiveType<"string">} [reviewId]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isOperational]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [registrationTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} sourceId
- * @param {ActionParam.PrimitiveType<"string">} sourceName
  * @param {ActionParam.PrimitiveType<"string">} sourceType
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -172,7 +181,7 @@ export namespace registerWaterSource {
 export interface registerWaterSource extends ActionDefinition<registerWaterSource.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerWaterSource';
-    description: 'Registers a new water supply source into the community distribution network with capacity and type metadata.';
+    description: 'Formally register a new water supply source into the Mizuho community network with capacity and operational metadata.';
     displayName: 'Register Water Source';
     modifiedEntities: {
       WaterSupplySource: {

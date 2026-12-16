@@ -5,7 +5,8 @@ import type { WaterQualityAttestation } from './WaterQualityAttestation.js';
 import type { ChlorinationProcess } from './ChlorinationProcess.js';
 import type { WaterContaminationIncident } from './WaterContaminationIncident.js';
 import type { WastewaterDischargeAttestation } from './WastewaterDischargeAttestation.js';
-import type { MizuhoReview } from './MizuhoReview.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -21,30 +22,44 @@ import type {
 
 export namespace WaterSupplySource {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'capacityLitersPerDay'
     | 'createdAt'
-    | 'dailyCapacityLiters'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'incidentId'
-    | 'isActive'
-    | 'registeredAt'
-    | 'reviewId'
+    | 'isOperational'
+    | 'ontologyVerificationState'
+    | 'registrationTimestamp'
+    | 'repositoryAnchorId'
     | 'sourceId'
-    | 'sourceName'
     | 'sourceType'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly attestations: WaterQualityAttestation.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly chlorinationProcesses: ChlorinationProcess.ObjectSet;
-    readonly dischargeRecords: WastewaterDischargeAttestation.ObjectSet;
+    readonly dischargeAttestations: WastewaterDischargeAttestation.ObjectSet;
     readonly incident: $SingleLinkAccessor<WaterContaminationIncident>;
-    readonly review: $SingleLinkAccessor<MizuhoReview>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CapacityLitersPerDay'
+     */
+    readonly capacityLitersPerDay: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -54,15 +69,15 @@ export namespace WaterSupplySource {
     /**
      *   property status: active
      *
-     *   display name: 'DailyCapacityLiters'
-     */
-    readonly dailyCapacityLiters: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -78,39 +93,33 @@ export namespace WaterSupplySource {
     /**
      *   property status: active
      *
-     *   display name: 'IncidentId'
+     *   display name: 'IsOperational'
      */
-    readonly incidentId: $PropType['string'] | undefined;
+    readonly isOperational: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegisteredAt'
+     *   display name: 'RegistrationTimestamp'
      */
-    readonly registeredAt: $PropType['timestamp'] | undefined;
+    readonly registrationTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReviewId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly reviewId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'SourceId'
      */
-    readonly sourceId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'SourceName'
-     */
-    readonly sourceName: $PropType['string'] | undefined;
+    readonly sourceId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -150,16 +159,16 @@ export interface WaterSupplySource extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'WaterSupplySource';
-  primaryKeyApiName: 'sourceId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: WaterSupplySource.ObjectSet;
     props: WaterSupplySource.Props;
     linksType: WaterSupplySource.Links;
     strictProps: WaterSupplySource.StrictProps;
-    requiredProps: 'sourceId';
+    requiredProps: 'entityId';
     apiName: 'WaterSupplySource';
-    description: 'A registered water source (well, spring, river intake, or municipal connection) that feeds the community distribution network.';
+    description: 'A registered water source (well, spring, river intake, or municipal connection) serving the Mizuho community water network.';
     displayName: 'Water Supply Source';
     icon: {
       type: 'blueprint';
@@ -168,22 +177,35 @@ export interface WaterSupplySource extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       attestations: $ObjectMetadata.Link<WaterQualityAttestation, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       chlorinationProcesses: $ObjectMetadata.Link<ChlorinationProcess, true>;
-      dischargeRecords: $ObjectMetadata.Link<WastewaterDischargeAttestation, true>;
+      dischargeAttestations: $ObjectMetadata.Link<WastewaterDischargeAttestation, true>;
       incident: $ObjectMetadata.Link<WaterContaminationIncident, false>;
-      review: $ObjectMetadata.Link<MizuhoReview, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'sourceId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CapacityLitersPerDay'
+       */
+      capacityLitersPerDay: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,15 +215,15 @@ export interface WaterSupplySource extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DailyCapacityLiters'
-       */
-      dailyCapacityLiters: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,39 +239,33 @@ export interface WaterSupplySource extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IncidentId'
+       *   display name: 'IsOperational'
        */
-      incidentId: $PropertyDef<'string', 'nullable', 'single'>;
+      isOperational: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegisteredAt'
+       *   display name: 'RegistrationTimestamp'
        */
-      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      registrationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReviewId'
+       *   display name: 'RepositoryAnchorId'
        */
-      reviewId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'SourceId'
        */
-      sourceId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SourceName'
-       */
-      sourceName: $PropertyDef<'string', 'nullable', 'single'>;
+      sourceId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -271,7 +287,7 @@ export interface WaterSupplySource extends $ObjectTypeDefinition {
     };
     rid: 'ri.WaterSupplySource';
     status: 'ACTIVE';
-    titleProperty: 'sourceId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -281,7 +297,7 @@ export const WaterSupplySource = {
   type: 'object',
   apiName: 'WaterSupplySource',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'sourceId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.WaterSupplySource',

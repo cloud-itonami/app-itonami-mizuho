@@ -17,17 +17,17 @@ export namespace fileQualityAttestation {
       nullable: false;
       type: 'string';
     };
-    attestedAt: {
-      displayName: 'AttestedAt';
+    attestationTimestamp: {
+      displayName: 'AttestationTimestamp';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    coliformCount: {
-      displayName: 'ColiformCount';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -41,6 +41,12 @@ export namespace fileQualityAttestation {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -53,11 +59,17 @@ export namespace fileQualityAttestation {
       nullable: false;
       type: 'string';
     };
-    passesThreshold: {
-      displayName: 'PassesThreshold';
+    isCompliant: {
+      displayName: 'IsCompliant';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     phLevel: {
       displayName: 'PhLevel';
@@ -65,17 +77,17 @@ export namespace fileQualityAttestation {
       nullable: false;
       type: 'double';
     };
-    residualChlorineMgL: {
-      displayName: 'ResidualChlorineMgL';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    sourceId: {
-      displayName: 'SourceId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
+    };
+    residualChlorineMgL: {
+      displayName: 'ResidualChlorineMgL';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
     };
     turbidityNtu: {
       displayName: 'TurbidityNtu';
@@ -98,30 +110,34 @@ export namespace fileQualityAttestation {
   };
 
   /**
-   * Records a formal water quality attestation with measured parameters and threshold compliance determination.
+   * File a water quality attestation record documenting pH, turbidity, and residual chlorine measurements for a source.
    */
   export interface Params {
     readonly attestationId: ActionParam.PrimitiveType<'string'>;
 
-    readonly attestedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly attestationTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly coliformCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly passesThreshold?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isCompliant?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly phLevel: ActionParam.PrimitiveType<'double'>;
 
-    readonly residualChlorineMgL: ActionParam.PrimitiveType<'double'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sourceId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly residualChlorineMgL?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly turbidityNtu: ActionParam.PrimitiveType<'double'>;
 
@@ -133,7 +149,7 @@ export namespace fileQualityAttestation {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Records a formal water quality attestation with measured parameters and threshold compliance determination.
+     * File a water quality attestation record documenting pH, turbidity, and residual chlorine measurements for a source.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: fileQualityAttestation.Params,
@@ -148,23 +164,25 @@ export namespace fileQualityAttestation {
 }
 
 /**
- * Records a formal water quality attestation with measured parameters and threshold compliance determination.
+ * File a water quality attestation record documenting pH, turbidity, and residual chlorine measurements for a source.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} attestationId
- * @param {ActionParam.PrimitiveType<"timestamp">} [attestedAt]
- * @param {ActionParam.PrimitiveType<"integer">} [coliformCount]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [attestationTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [passesThreshold]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isCompliant]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"double">} phLevel
- * @param {ActionParam.PrimitiveType<"double">} residualChlorineMgL
- * @param {ActionParam.PrimitiveType<"string">} [sourceId]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} [residualChlorineMgL]
  * @param {ActionParam.PrimitiveType<"double">} turbidityNtu
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -172,7 +190,7 @@ export namespace fileQualityAttestation {
 export interface fileQualityAttestation extends ActionDefinition<fileQualityAttestation.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'fileQualityAttestation';
-    description: 'Records a formal water quality attestation with measured parameters and threshold compliance determination.';
+    description: 'File a water quality attestation record documenting pH, turbidity, and residual chlorine measurements for a source.';
     displayName: 'File Water Quality Attestation';
     modifiedEntities: {
       WaterQualityAttestation: {

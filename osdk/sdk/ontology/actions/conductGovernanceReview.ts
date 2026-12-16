@@ -11,17 +11,11 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace conductGovernanceReview {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    complianceScore: {
-      displayName: 'ComplianceScore';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    conductedAt: {
-      displayName: 'ConductedAt';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -29,11 +23,23 @@ export namespace conductGovernanceReview {
       nullable: false;
       type: 'timestamp';
     };
+    decisionOutcome: {
+      displayName: 'DecisionOutcome';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -41,23 +47,35 @@ export namespace conductGovernanceReview {
       nullable: false;
       type: 'string';
     };
-    findingsCount: {
-      displayName: 'FindingsCount';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    isApproved: {
-      displayName: 'IsApproved';
+    isFinalized: {
+      displayName: 'IsFinalized';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    reviewerRole: {
+      displayName: 'ReviewerRole';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     reviewId: {
       displayName: 'ReviewId';
@@ -65,11 +83,11 @@ export namespace conductGovernanceReview {
       nullable: false;
       type: 'string';
     };
-    reviewPeriod: {
-      displayName: 'ReviewPeriod';
+    reviewTimestamp: {
+      displayName: 'ReviewTimestamp';
       multiplicity: false;
-      nullable: false;
-      type: 'string';
+      nullable: true;
+      type: 'timestamp';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,28 +104,34 @@ export namespace conductGovernanceReview {
   };
 
   /**
-   * Initiates and records a periodic governance review covering operational compliance and findings.
+   * Create a governance review record to validate and approve operational artifacts within the Mizuho substrate.
    */
   export interface Params {
-    readonly complianceScore: ActionParam.PrimitiveType<'double'>;
-
-    readonly conductedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
+    readonly decisionOutcome: ActionParam.PrimitiveType<'string'>;
+
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly findingsCount: ActionParam.PrimitiveType<'integer'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isApproved?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isFinalized?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly reviewerRole: ActionParam.PrimitiveType<'string'>;
 
     readonly reviewId: ActionParam.PrimitiveType<'string'>;
 
-    readonly reviewPeriod: ActionParam.PrimitiveType<'string'>;
+    readonly reviewTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace conductGovernanceReview {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Initiates and records a periodic governance review covering operational compliance and findings.
+     * Create a governance review record to validate and approve operational artifacts within the Mizuho substrate.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: conductGovernanceReview.Params,
@@ -132,29 +156,32 @@ export namespace conductGovernanceReview {
 }
 
 /**
- * Initiates and records a periodic governance review covering operational compliance and findings.
+ * Create a governance review record to validate and approve operational artifacts within the Mizuho substrate.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} complianceScore
- * @param {ActionParam.PrimitiveType<"timestamp">} [conductedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} decisionOutcome
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"integer">} findingsCount
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isApproved]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isFinalized]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} reviewerRole
  * @param {ActionParam.PrimitiveType<"string">} reviewId
- * @param {ActionParam.PrimitiveType<"string">} reviewPeriod
+ * @param {ActionParam.PrimitiveType<"timestamp">} [reviewTimestamp]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface conductGovernanceReview extends ActionDefinition<conductGovernanceReview.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'conductGovernanceReview';
-    description: 'Initiates and records a periodic governance review covering operational compliance and findings.';
+    description: 'Create a governance review record to validate and approve operational artifacts within the Mizuho substrate.';
     displayName: 'Conduct Governance Review';
     modifiedEntities: {
       MizuhoReview: {

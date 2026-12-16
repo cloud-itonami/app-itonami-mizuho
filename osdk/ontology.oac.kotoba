@@ -6,117 +6,137 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-mizuho")
   (:iri-base "https://itonami.cloud/ns/mizuho-water-sanitation#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :mizuho-water-sanitation/WaterSupplySource
     (:extends [:kotoba/Resource])
-    (:implements [:mizuho-water-sanitation/DomainGovernedArtifact])
-    (:primary-key :mizuho-water-sanitation/sourceId)
-    (:required [:mizuho-water-sanitation/sourceId :mizuho-water-sanitation/sourceName :mizuho-water-sanitation/sourceType :mizuho-water-sanitation/dailyCapacityLiters :mizuho-water-sanitation/registeredAt :mizuho-water-sanitation/isActive :mizuho-water-sanitation/incidentId :mizuho-water-sanitation/reviewId])
-    (:invariant "Every WaterSupplySource must have a unique sourceId and isActive must be true before any attestation can be filed against it.")
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :mizuho-water-sanitation/entityId)
+    (:required [:mizuho-water-sanitation/entityId :mizuho-water-sanitation/sourceId :mizuho-water-sanitation/sourceType :mizuho-water-sanitation/capacityLitersPerDay :mizuho-water-sanitation/isOperational :mizuho-water-sanitation/registrationTimestamp])
+    (:invariant "Every registered source must have a unique sourceId and a valid sourceType classification.")
     (:meaning "governed registry of all community water supply sources"))
 
   (class :mizuho-water-sanitation/WaterQualityAttestation
     (:extends [:kotoba/Resource])
-    (:implements [:mizuho-water-sanitation/DomainGovernedArtifact])
-    (:primary-key :mizuho-water-sanitation/attestationId)
-    (:required [:mizuho-water-sanitation/attestationId :mizuho-water-sanitation/phLevel :mizuho-water-sanitation/turbidityNtu :mizuho-water-sanitation/residualChlorineMgL :mizuho-water-sanitation/coliformCount :mizuho-water-sanitation/attestedAt :mizuho-water-sanitation/passesThreshold :mizuho-water-sanitation/sourceId])
-    (:invariant "passesThreshold is true only when phLevel is between 6.5-8.5, turbidityNtu < 5.0, residualChlorineMgL is 0.2-2.0, and coliformCount equals 0")
-    (:meaning "threshold gate ensuring water quality parameters meet regulatory standards"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :mizuho-water-sanitation/entityId)
+    (:required [:mizuho-water-sanitation/entityId :mizuho-water-sanitation/attestationId :mizuho-water-sanitation/phLevel :mizuho-water-sanitation/turbidityNtu :mizuho-water-sanitation/residualChlorineMgL :mizuho-water-sanitation/isCompliant :mizuho-water-sanitation/attestationTimestamp])
+    (:invariant "An attestation cannot be filed unless phLevel, turbidityNtu, and residualChlorineMgL are all present.")
+    (:meaning "admission gate ensuring water quality attestation completeness"))
 
   (class :mizuho-water-sanitation/WaterContaminationIncident
     (:extends [:kotoba/Resource])
-    (:implements [:mizuho-water-sanitation/DomainGovernedArtifact])
-    (:primary-key :mizuho-water-sanitation/incidentId)
-    (:required [:mizuho-water-sanitation/incidentId :mizuho-water-sanitation/incidentType :mizuho-water-sanitation/severityLevel :mizuho-water-sanitation/affectedPopulationEstimate :mizuho-water-sanitation/reportedAt :mizuho-water-sanitation/isResolved])
-    (:invariant "isEffective is true only when chlorineDoseMgL >= 0.5 and contactTimeMinutes >= 30.")
-    (:meaning "disinfection process substrate enforcing minimum contact time and dose"))
-
-  (class :mizuho-water-sanitation/WastewaterDischargeAttestation
-    (:extends [:kotoba/Resource])
-    (:implements [:mizuho-water-sanitation/DomainGovernedArtifact])
-    (:primary-key :mizuho-water-sanitation/dischargeId)
-    (:required [:mizuho-water-sanitation/dischargeId :mizuho-water-sanitation/dischargeVolumeLiters :mizuho-water-sanitation/bodMgL :mizuho-water-sanitation/codMgL :mizuho-water-sanitation/dischargedAt :mizuho-water-sanitation/withinPermit :mizuho-water-sanitation/sourceId])
-    (:invariant "isResolved can only transition from false to true when severityLevel >= 3 and all affectedSources have been re-attested.")
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :mizuho-water-sanitation/entityId)
+    (:required [:mizuho-water-sanitation/entityId :mizuho-water-sanitation/incidentId :mizuho-water-sanitation/severityLevel :mizuho-water-sanitation/affectedPopulationCount :mizuho-water-sanitation/isResolved :mizuho-water-sanitation/reportedTimestamp :mizuho-water-sanitation/resolvedTimestamp])
+    (:invariant "An incident cannot transition to isResolved=true unless resolvedTimestamp is set and isResolved is explicitly confirmed.")
     (:meaning "state machine governing incident lifecycle from report to resolution"))
 
   (class :mizuho-water-sanitation/ChlorinationProcess
     (:extends [:kotoba/Resource])
-    (:implements [:mizuho-water-sanitation/DomainGovernedArtifact])
-    (:primary-key :mizuho-water-sanitation/processId)
-    (:required [:mizuho-water-sanitation/processId :mizuho-water-sanitation/targetSourceId :mizuho-water-sanitation/chlorineDoseMgL :mizuho-water-sanitation/contactTimeMinutes :mizuho-water-sanitation/appliedAt :mizuho-water-sanitation/isEffective :mizuho-water-sanitation/sourceId])
-    (:invariant "withinPermit is true only when dischargeVolumeLiters <= dailyCapacityLiters of the parent source and bodMgL < 200.")
-    (:meaning "permit gate for wastewater discharge volume and quality limits"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :mizuho-water-sanitation/entityId)
+    (:required [:mizuho-water-sanitation/entityId :mizuho-water-sanitation/processId :mizuho-water-sanitation/dosageMgL :mizuho-water-sanitation/contactTimeMinutes :mizuho-water-sanitation/isTreatmentComplete :mizuho-water-sanitation/initiationTimestamp])
+    (:invariant "dosageMgL must be within the regulatory envelope and contactTimeMinutes must be positive.")
+    (:meaning "safety boundary constraining chlorination dosage parameters"))
+
+  (class :mizuho-water-sanitation/WastewaterDischargeAttestation
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :mizuho-water-sanitation/entityId)
+    (:required [:mizuho-water-sanitation/entityId :mizuho-water-sanitation/dischargeAttestationId :mizuho-water-sanitation/bodMgL :mizuho-water-sanitation/codMgL :mizuho-water-sanitation/totalSuspendedSolidsMgL :mizuho-water-sanitation/isDischargePermitted :mizuho-water-sanitation/filingTimestamp])
+    (:invariant "isDischargePermitted can only be true when bodMgL, codMgL, and totalSuspendedSolidsMgL are all within permitted thresholds.")
+    (:meaning "compliance boundary for wastewater discharge authorization"))
 
   (class :mizuho-water-sanitation/MizuhoReview
     (:extends [:kotoba/Resource])
-    (:implements [:mizuho-water-sanitation/DomainGovernedArtifact])
-    (:primary-key :mizuho-water-sanitation/reviewId)
-    (:required [:mizuho-water-sanitation/reviewId :mizuho-water-sanitation/reviewPeriod :mizuho-water-sanitation/findingsCount :mizuho-water-sanitation/complianceScore :mizuho-water-sanitation/conductedAt :mizuho-water-sanitation/isApproved])
-    (:invariant "isApproved is true only when complianceScore >= 0.85 and findingsCount <= 3.")
-    (:meaning "governance charter gate for periodic review approval"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :mizuho-water-sanitation/entityId)
+    (:required [:mizuho-water-sanitation/entityId :mizuho-water-sanitation/reviewId :mizuho-water-sanitation/reviewerRole :mizuho-water-sanitation/decisionOutcome :mizuho-water-sanitation/isFinalized :mizuho-water-sanitation/reviewTimestamp])
+    (:invariant "isFinalized cannot be set to true unless decisionOutcome is a valid enum value and reviewTimestamp is recorded.")
+    (:meaning "governance gate ensuring review decisions are binding"))
 
   (relation :mizuho-water-sanitation/sourceHasAttestation
     (:from :mizuho-water-sanitation/WaterSupplySource)
     (:to :mizuho-water-sanitation/WaterQualityAttestation)
-    (:foreign-key :mizuho-water-sanitation/sourceId))
+    (:foreign-key :mizuho-water-sanitation/entityId))
 
-  (relation :mizuho-water-sanitation/sourceTreatedByChlorination
+  (relation :mizuho-water-sanitation/sourceHasChlorination
     (:from :mizuho-water-sanitation/WaterSupplySource)
     (:to :mizuho-water-sanitation/ChlorinationProcess)
-    (:foreign-key :mizuho-water-sanitation/sourceId))
+    (:foreign-key :mizuho-water-sanitation/entityId))
 
   (relation :mizuho-water-sanitation/incidentAffectsSource
     (:from :mizuho-water-sanitation/WaterContaminationIncident)
     (:to :mizuho-water-sanitation/WaterSupplySource)
-    (:foreign-key :mizuho-water-sanitation/incidentId))
+    (:foreign-key :mizuho-water-sanitation/entityId))
 
   (relation :mizuho-water-sanitation/sourceDischargesWastewater
     (:from :mizuho-water-sanitation/WaterSupplySource)
     (:to :mizuho-water-sanitation/WastewaterDischargeAttestation)
-    (:foreign-key :mizuho-water-sanitation/sourceId))
+    (:foreign-key :mizuho-water-sanitation/entityId))
 
-  (relation :mizuho-water-sanitation/reviewCoversSource
+  (relation :mizuho-water-sanitation/reviewCoversArtifact
     (:from :mizuho-water-sanitation/MizuhoReview)
-    (:to :mizuho-water-sanitation/WaterSupplySource)
-    (:foreign-key :mizuho-water-sanitation/reviewId))
+    (:to :mizuho-water-sanitation/WaterQualityAttestation)
+    (:foreign-key :mizuho-water-sanitation/entityId))
+
+  (cross-relation :mizuho-water-sanitation/mizuhoWaterSanitationToRepositoryAnchor
+    (:from :mizuho-water-sanitation/WaterSupplySource)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :mizuho-water-sanitation/repositoryAnchorId))
+
+  (cross-relation :mizuho-water-sanitation/mizuhoWaterSanitationToCanonicalParent
+    (:from :mizuho-water-sanitation/WaterSupplySource)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :mizuho-water-sanitation/canonicalTargetId))
 
   (action :mizuho-water-sanitation/register-water-source
     (:target :mizuho-water-sanitation/WaterSupplySource)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Registers a new water supply source into the community distribution network with capacity and type metadata."))
+    (:meaning "Formally register a new water supply source into the Mizuho community network with capacity and operational metadata."))
 
   (action :mizuho-water-sanitation/file-quality-attestation
     (:target :mizuho-water-sanitation/WaterQualityAttestation)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Records a formal water quality attestation with measured parameters and threshold compliance determination."))
+    (:meaning "File a water quality attestation record documenting pH, turbidity, and residual chlorine measurements for a source."))
 
   (action :mizuho-water-sanitation/report-contamination-incident
     (:target :mizuho-water-sanitation/WaterContaminationIncident)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Logs a water contamination incident with severity classification and affected population estimate."))
-
-  (action :mizuho-water-sanitation/apply-chlorination-treatment
-    (:target :mizuho-water-sanitation/ChlorinationProcess)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Records a chlorination treatment event with dose, contact time, and efficacy determination."))
-
-  (action :mizuho-water-sanitation/conduct-governance-review
-    (:target :mizuho-water-sanitation/MizuhoReview)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Initiates and records a periodic governance review covering operational compliance and findings."))
+    (:meaning "Report a new water contamination incident with severity classification and affected population estimate."))
 
   (action :mizuho-water-sanitation/resolve-contamination-incident
     (:target :mizuho-water-sanitation/WaterContaminationIncident)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Marks a contamination incident as resolved after remediation actions have been verified."))
+    (:meaning "Mark a contamination incident as resolved after remediation actions have been verified."))
+
+  (action :mizuho-water-sanitation/apply-chlorination-treatment
+    (:target :mizuho-water-sanitation/ChlorinationProcess)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiate and record a chlorination treatment process with dosage and contact time parameters."))
+
+  (action :mizuho-water-sanitation/conduct-governance-review
+    (:target :mizuho-water-sanitation/MizuhoReview)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a governance review record to validate and approve operational artifacts within the Mizuho substrate."))
 
 )

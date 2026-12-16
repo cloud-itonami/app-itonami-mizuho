@@ -1,0 +1,42 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-mizuho
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.mizuhowatersanitation.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-mizuho")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 5)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 5867)
+    (:md/sha256 "9f637b1c60f5b8c5647f072fef87e46fa64fae484c6f3adc0026e73e51a3471d"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "MATURITY.md")
+    (:md/role :doc)
+    (:md/bytes 1347)
+    (:md/sha256 "e32c5b90a69b3ff93481daaf71edcd5596241a1f3655ff84727f7ca0bb8fa00c"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 7484)
+    (:md/sha256 "23739a5649d614c15d24ad08042eef9271c5762219d2a680e8511f5ba7ab1df9"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "docs/methods.md")
+    (:md/role :doc)
+    (:md/bytes 2529)
+    (:md/sha256 "b1fcce61f0f687de5f68db12860000fac4fbed63611ef6af76e26bfa3b47386b"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "wire/lex/README.md")
+    (:md/role :readme)
+    (:md/bytes 1812)
+    (:md/sha256 "94af9e0d948fd4a010e80645af92e1f1724cb7148a9d545eefc6fe4682156878"))
+
+)
